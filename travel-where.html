@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Where would you like to travel?</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/travel-where.css">
+</head>
+<body class="body-stage">
+
+    <div class="bg-img"></div>
+    <button class="close-btn" aria-label="Close"><i class="fas fa-times"></i></button>
+    <div class="content" style="margin-top: 5rem;">
+        <div class="question">Where would you like to travel?</div>
+        <div class="container">
+            <div class="row" style="padding: 0px 5rem;">
+                <div class="col-md-4">
+                    <button class="country-btn mt-2" style="width: 100%;">BOTSWANA</button>
+                </div>
+                <div class="col-md-4"  >
+                    <button class="country-btn mt-2" style="width: 100%;">NAMIBIA</button>
+                </div>
+                <div class="col-md-4">
+                    <button class="country-btn mt-2" style="width: 100%;">RWANDA</button>
+                </div>
+            </div>
+        </div>
+        <div class="container ">
+            <div class="row" style="padding: 0px 5rem;">
+                <div class="col-md-4">
+                    <button class="country-btn mt-2" style="width: 100%;">TANZANIA</button>
+                </div>
+                <div class="col-md-4"  >
+                    <button class="country-btn mt-2" style="width: 100%;">SOUTH AFRICA</button>
+                </div>
+                <div class="col-md-4">
+                    <button class="country-btn mt-2" style="width: 100%;">ZAMBIA</button>
+                </div>
+            </div>
+        </div>
+        <div class="container ">
+            <div class="row" style="padding: 0px 5rem;">
+                <div class="col-md-4">
+                    <button class="country-btn mt-2" style="width: 100%;">ZIMBABWE</button>
+                </div>
+                <div class="col-md-4"  >
+                    <button class="country-btn mt-2" style="width: 100%;">KENYA</button>
+                </div>
+                <div class="col-md-4">
+                    <button class="country-btn mt-2" style="width: 100%;">AFRICA</button>
+                </div>
+            </div>
+        </div>
+        <div class="container ">
+            <div class="row" style="padding: 0px 5rem;">
+                <div class="col-md-4">
+                    <button class="country-btn mt-2 other-btn" style="width: 100%;">OTHER</button>
+                </div>
+                
+            </div>
+        </div>
+        <div class="container mt-4">
+            <div class="row" style="padding: 0px 5rem;">
+                <div class="col">
+                    <button class="country-btn undecide" style="width: 100%; border:1px solid rgb(253, 121, 20); background-color: rgba(0,0,0,0.1);">I HAVEN'T DECIDED YET</button>
+                </div>
+                
+            </div>
+        </div>
+        <div class="container mt-5 pt-5">
+            <div class="row pt-3">
+                <button class="next-btn " >NEXT <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+        
+    </div>
+    <div class="progress-section">
+        <div class="progress-label" style="visibility:hidden">This will take 1 minute to complete</div>
+        <div style="color:#fff; letter-spacing:2px; margin-top:10px; font-size:1.1rem;">PROGRESS</div>
+        <div class="progress">
+            <div class="progress-bar" role="progressbar" style="width: 15%"></div>
+        </div>
+        
+    </div>
+   
+
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/script.js"></script>
+    <script>
+        $(document).ready(function(){
+           $(".close-btn").on("click", function(){
+            window.location.href = "index.html";
+           });
+        });
+
+        $(".undecide").click(function(){
+            window.location.href = "travel-ask.html";
+        })
+    </script>
+</body>
+</html> 

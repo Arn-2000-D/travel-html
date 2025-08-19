@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Landing</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/travel-landing.css">
+</head>
+<body>
+    <div class="bg-img first" style="transition: all 0.5s ease; position: relative;"></div>
+    <button class="close-btn" aria-label="Close"><i class="fas fa-times"></i></button>
+    <div class="content">
+        <div class="question" style="letter-spacing: 2px; ">Do you know where you would like to travel?</div>
+        <button class="btn btn-custom mt-1 first-1"  style="padding: 0.8rem 2rem;">YES</button>
+        <button class="btn btn-custom first-2" style="padding: 0.8rem 2rem; margin-top: -1px;">ANYWHERE IN AFRICA</button>
+    </div>
+    <!-- <div class="progress-section">
+        <div class="progress-label">This will take 1 minute to complete</div>
+        <div class="progress">
+            <div class="progress-bar" role="progressbar" style="width: 10%"></div>
+        </div>
+        <div style="color:#fff; letter-spacing:2px; margin-top:10px; font-size:1.1rem;">PROGRESS</div>
+    </div> -->
+    <div class="progress-section">
+        <div class="progress-label" style="font-family: Atyp Display, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif !important;">This will take 1 minute to complete</div>
+        <div style="color:#fff; letter-spacing:2px; margin-top:10px; font-size:1rem;">PROGRESS</div>
+        <div class="progress">
+            <div class="progress-bar" role="progressbar" style="width: 15%"></div>
+        </div>
+        
+    </div>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        $(function(){
+            $('.close-btn').on('click', function(){
+                // alert("hi hic! what are you doing now")
+                window.location.href = "index.html"
+            });
+
+            $('.first-1').on('click', function(){
+                window.location.href = "travel-where.html";
+
+            });
+            $('.first-2').on('click', function(){
+                $('.first-2').css('background', 'rgba(30, 30, 20, 0.7)');
+            });
+
+
+        });
+    </script>
+</body>
+</html> 

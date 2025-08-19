@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Region or Camp Selection</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+        }
+        .bg-img {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: url('./img/background.png') no-repeat center center;
+            background-size: cover;
+            filter: blur(8px) brightness(0.8);
+            z-index: 1;
+        }
+        .top-bar {
+            width: 100vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: absolute;
+            top: 40px;
+            left: 0;
+            z-index: 3;
+            padding: 0 60px;
+        }
+        .back-link {
+            display: flex;
+            align-items: center;
+            color: #fff;
+            font-size: 1.1rem;
+            font-family: 'Atyp Display Medium', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .back-link i {
+            margin-right: 7px;
+            font-size: 1.1rem;
+        }
+        .back-link:hover {
+            color: #ffb84d;
+        }
+        .close-btn {
+            font-size: 2rem;
+            color: #fff;
+            background: rgba(0,0,0,0.2);
+            border: none;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        .close-btn:hover {
+            background: rgba(0,0,0,0.4);
+        }
+        .main-content {
+            min-height: 50vh;
+            padding-top: 0px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            z-index: 2;
+            position: relative;
+        }
+        .region-question {
+            font-family: 'Georgia', serif;
+            font-size: 2.8rem;
+            font-weight: 500;
+            text-align: center;
+            margin-top: 7.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+        .optional-label {
+            color: #fff;
+            font-size: 1.05rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+        }
+        .region-form {
+            width: 490px;
+            max-width: 95vw;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .region-select {
+            width: 100%;
+            background: rgba(30, 30, 20, 0.7);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.9rem 1.5rem;
+            font-size: 1.1rem;
+            font-family: 'Atyp Display Medium', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+        .region-select:focus {
+            outline: 2px solid #ffb84d;
+            background: rgba(30, 30, 20, 0.9);
+        }
+        .undecided-btn {
+            width: 100%;
+            font-family: 'Atyp Display Medium', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            background-color: rgba(0,0,0,0.2);
+            color: #fff;
+            border: 1px solid #ec692dea;
+            padding: 0.8rem 0;
+            margin-bottom: 2.5rem;
+            transition: background 0.2s, color 0.2s;
+        }
+        .undecided-btn:hover, .undecided-btn.active {
+            background: #ffb84d;
+            color: #222;
+        }
+        .next-btn {
+            width: 320px;
+            max-width: 90vw;
+            margin: 0 auto 5rem auto;
+            font-family: 'Atyp Display Medium', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            background: #ca5f0d;
+            color: #fff;
+            border: none;
+            padding: 0.8rem 0;
+            transition: background 0.2s;
+            display: block;
+        }
+        .next-btn:active {
+            background: #e06a10;
+        }
+        .next-btn i {
+            margin-left: 0.7rem;
+        }
+        .progress-section {
+            position: absolute;
+            bottom: 70px;
+            left: 0;
+            width: 100vw;
+            text-align: center;
+            z-index: 2;
+        }
+        .progress-label {
+            color: #fff;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        .progress {
+            width: 420px;
+            margin: 0 auto;
+            height: 3px;
+            background: rgba(255,255,255,0.2);
+        }
+        .progress-bar {
+            background: #ffb84d;
+        }
+        @media (max-width: 700px) {
+            .region-form { width: 98vw; }
+            .region-question { font-size: 1.3rem; }
+            .next-btn, .progress { width: 98vw; }
+            .top-bar { padding: 0 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-img"></div>
+    <div class="top-bar">
+        <a href="#" class="back-link"><i class="fas fa-chevron-left"></i> BACK</a>
+        <button class="close-btn" aria-label="Close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="main-content">
+        <div class="region-question pt-3">Do you have a specific region or camp in mind?*</div>
+        <div class="optional-label">*Optional</div>
+        <form class="region-form">
+            <select class="region-select">
+                <option selected disabled>REGION OR CAMP</option>
+                <option>Region 1</option>
+                <option>Region 2</option>
+                <option>Region 3</option>
+            </select>
+            <button type="button" class="undecided-btn">I HAVEN'T DECIDED YET</button>
+        </form>
+       
+    </div>
+    <div class="progress-section">
+        <div class="d-flex justify-content-center w-100">
+            <button class="next-btn" type="button">NEXT <i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div style="color:#fff; letter-spacing:2px; margin-top:0px; font-size:0.9rem;">PROGRESS</div>
+        <div class="progress">
+            <div class="progress-bar" role="progressbar" style="width: 15%"></div>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        $(function(){
+            $('.close-btn').on('click', function(){
+                window.location.href = 'index.html';
+            });
+            $('.back-link').on('click', function(e){
+                e.preventDefault();
+                window.history.back();
+            });
+
+            $(".undecided-btn").click(function(){
+                window.location.href = "travel-ask.html";
+            })
+
+            $(".next-btn").click(function(){
+                window.location.href = "travel-ask.html";
+            })
+
+           
+        });
+    </script>
+</body>
+</html> 

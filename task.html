@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply to Job</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      background: #fff;
+      font-family: 'Inter', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #222;
+    }
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      padding: 0 0 32px 0;
+      border: 1px solid #f0f0f0;
+    }
+    .header {
+      text-align: center;
+      margin-top: 24px;
+      margin-bottom: 16px;
+    }
+    .logo {
+      height: 36px;
+      margin-bottom: 8px;
+      opacity: 0.7;
+    }
+    .salary-info {
+      text-align: left;
+      margin: 0 0 16px 0;
+      padding: 0 48px;
+      font-size: 18px;
+      color: #222;
+    }
+    .salary-info span {
+      display: block;
+      font-size: 15px;
+      color: #444;
+      margin-top: 4px;
+    }
+    .view-opportunities {
+      position: absolute;
+      right: 0;
+      top: 24px;
+      margin-right: 48px;
+      background: #fff;
+      border: 1.5px solid #e57373;
+      color: #e57373;
+      border-radius: 6px;
+      padding: 10px 32px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .view-opportunities:hover {
+      background: #ffeaea;
+    }
+    .form-section {
+      background: #fbeaea;
+      border-radius: 8px 8px 0 0;
+      padding: 32px 48px 24px 48px;
+      margin-bottom: 0;
+    }
+    .form-section h2 {
+      margin: 0 0 8px 0;
+      font-size: 22px;
+      font-weight: 600;
+      color: #222;
+    }
+    .form-section p {
+      margin: 0;
+      color: #666;
+      font-size: 15px;
+    }
+    .form {
+      padding: 0 48px 0 48px;
+    }
+    .form-group {
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+    }
+    .form-label {
+      flex: 0 0 180px;
+      font-size: 16px;
+      color: #222;
+      font-weight: 500;
+    }
+    .required {
+      color: #e57373;
+      margin-left: 2px;
+    }
+    .upload-box {
+      flex: 1;
+      border: 2px dashed #b3c6e0;
+      border-radius: 8px;
+      background: #fafbff;
+      min-height: 90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border 0.2s;
+      position: relative;
+      text-align: center;
+    }
+    .upload-box.dragover {
+      border-color: #4a90e2;
+      background: #f0f7ff;
+    }
+    .upload-icon {
+      font-size: 28px;
+      color: #4a90e2;
+      margin-bottom: 6px;
+    }
+    .upload-text {
+      font-weight: 600;
+      color: #222;
+      font-size: 15px;
+    }
+    .upload-desc {
+      color: #888;
+      font-size: 13px;
+      margin-top: 2px;
+    }
+    .section-title {
+      background: #f7f7f7;
+      border-radius: 6px;
+      padding: 14px 18px;
+      font-size: 17px;
+      font-weight: 600;
+      color: #222;
+      margin-bottom: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .section-title .arrow {
+      font-size: 18px;
+      transition: transform 0.2s;
+    }
+    .section-title.collapsed .arrow {
+      transform: rotate(-90deg);
+    }
+    .section-content {
+      display: block;
+      margin-bottom: 12px;
+    }
+    .section-content.collapsed {
+      display: none;
+    }
+    .input-row {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .input-row input {
+      flex: 1;
+    }
+    input[type="text"], input[type="email"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 6px;
+      font-size: 16px;
+      background: #fff;
+      transition: border 0.2s;
+    }
+    input[type="text"]:focus, input[type="email"]:focus {
+      border-color: #4a90e2;
+      outline: none;
+    }
+    .phone-input {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .country-code {
+      background: #f7f7f7;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 6px 0 0 6px;
+      padding: 12px 10px;
+      font-size: 15px;
+      color: #444;
+      min-width: 48px;
+      text-align: center;
+    }
+    .phone-field {
+      border-radius: 0 6px 6px 0;
+      border-left: none;
+    }
+    .submit-btn {
+      width: 240px;
+      margin: 32px auto 0 auto;
+      display: block;
+      background: #e57373;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 16px 0;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .submit-btn:hover {
+      background: #d44a4a;
+    }
+    @media (max-width: 900px) {
+      .container, .form-section, .form {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+      }
+      .salary-info {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .view-opportunities {
+        margin-right: 16px;
+      }
+    }
+    @media (max-width: 600px) {
+      .container {
+        max-width: 100%;
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .form-section, .form {
+        padding: 12px !important;
+      }
+      .salary-info {
+        padding: 0 12px;
+      }
+      .view-opportunities {
+        margin-right: 8px;
+        padding: 8px 12px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" style="position:relative;">
+    <div class="header">
+      <img src="https://i.ibb.co/6b6n6wF/zetetys-logo.png" alt="logo" class="logo"/>
+    </div>
+    <button class="view-opportunities">View Opportunities</button>
+    <div class="salary-info">
+      Salaris per maand:<br>
+      <span>Op basis van cao schaal 9 is de range € 3698,04 tot € 5634,24 op basis van 36 uur.</span>
+    </div>
+    <div class="form-section">
+      <h2>Apply to Job</h2>
+      <p>You can choose to drop your resume to complete your application faster. You can still fill your profile manually.</p>
+    </div>
+    <form class="form" autocomplete="off">
+      <div class="form-group">
+        <label class="form-label">Upload Resume <span class="required">*</span></label>
+        <div class="upload-box" id="uploadBox">
+          <div class="upload-icon">📄</div>
+          <div class="upload-text">Drag &amp; drop resume/CV or Upload</div>
+          <div class="upload-desc">Supports doc, docx, txt, rtf &amp; pdf only, smaller than 10MB</div>
+          <input type="file" id="resumeInput" accept=".doc,.docx,.txt,.rtf,.pdf" style="display:none;"/>
+        </div>
+      </div>
+      <div class="section-title" id="personalInfoTitle">
+        Personal Information
+        <span class="arrow">&#9660;</span>
+      </div>
+      <div class="section-content" id="personalInfoSection">
+        <div class="form-group">
+          <label class="form-label">Full Name <span class="required">*</span></label>
+          <div class="input-row">
+            <input type="text" placeholder="First name" required>
+            <input type="text" placeholder="Last name" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email <span class="required">*</span></label>
+          <input type="email" placeholder="Email address" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone</label>
+          <div class="phone-input">
+            <span class="country-code">+1</span>
+            <input type="text" class="phone-field" placeholder="Enter phone number">
+          </div>
+        </div>
+      </div>
+      <div class="section-title" id="candidateProfileTitle">
+        Candidate Profile
+        <span class="arrow">&#9660;</span>
+      </div>
+      <div class="section-content" id="candidateProfileSection" style="display:none;">
+        <!-- Add candidate profile fields here if needed -->
+      </div>
+      <button type="submit" class="submit-btn">Submit Application</button>
+    </form>
+  </div>
+  <script>
+    // Upload box drag and drop
+    $('#uploadBox').on('click', function() {
+      $('#resumeInput').click();
+    });
+    $('#uploadBox').on('dragover', function(e) {
+      e.preventDefault();
+      $(this).addClass('dragover');
+    });
+    $('#uploadBox').on('dragleave drop', function(e) {
+      e.preventDefault();
+      $(this).removeClass('dragover');
+    });
+    $('#resumeInput').on('change', function() {
+      var file = this.files[0];
+      if (file) {
+        $('.upload-text').text(file.name);
+        $('.upload-desc').text('File selected');
+      }
+    });
+    // Section toggles
+    $('#personalInfoTitle').on('click', function() {
+      $('#personalInfoSection').slideToggle(180);
+      $(this).toggleClass('collapsed');
+    });
+    $('#candidateProfileTitle').on('click', function() {
+      $('#candidateProfileSection').slideToggle(180);
+      $(this).toggleClass('collapsed');
+    });
+    // Prevent form submit
+    $('.form').on('submit', function(e) {
+      e.preventDefault();
+      alert('Application submitted! (Demo only)');
+    });
+  </script>
+</body>
+</html> 
